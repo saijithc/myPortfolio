@@ -20,14 +20,14 @@ class ProjectsSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'Featured Projects',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -38,7 +38,7 @@ class ProjectsSection extends StatelessWidget {
           // Section Subtitle
           textSemiBoldLarge(
             text: 'Some of my recent work',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -68,18 +68,18 @@ class ProjectsSection extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppTheme.neonGreen.withOpacity(0.35), width: 1),
-          color: AppTheme.neonGreen.withOpacity(0.08),
+          border: Border.all(color: context.theme.neonGreen.withOpacity(0.35), width: 1),
+          color: context.theme.neonGreen.withOpacity(0.08),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color: AppTheme.neonGreen),
+            Icon(icon, size: 18, color: context.theme.neonGreen),
             const SizedBox(width: 8),
             Text(
               label,
-              style: AppTheme.bodySmall.copyWith(
-                color: AppTheme.neonGreen,
+              style: context.theme.bodySmall.copyWith(
+                color: context.theme.neonGreen,
                 fontWeight: FontWeight.w600,
               ),
             ),
@@ -93,11 +93,11 @@ class ProjectsSection extends StatelessWidget {
     final chip = Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
       decoration: BoxDecoration(
-        color: AppTheme.neonGreen.withOpacity(0.12),
+        color: context.theme.neonGreen.withOpacity(0.12),
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: AppTheme.neonGreen.withOpacity(0.35), width: 1),
+        border: Border.all(color: context.theme.neonGreen.withOpacity(0.35), width: 1),
       ),
-      child: Icon(icon, size: 14, color: AppTheme.neonGreen),
+      child: Icon(icon, size: 14, color: context.theme.neonGreen),
     );
     if (tooltip != null) {
       return Tooltip(
@@ -172,7 +172,7 @@ class ProjectsSection extends StatelessWidget {
             child: Stack(
               children: [
                 Container(
-                  color: AppTheme.accentDark,
+                  color: context.theme.accentDark,
                   width: double.infinity,
                   height: isMobile ? 320 : 240,
                   child: InkWell(
@@ -191,17 +191,17 @@ class ProjectsSection extends StatelessWidget {
                                       project.imageUrl,
                                       fit: BoxFit.contain,
                                       errorBuilder: (context, error, stack) {
-                                        return const Icon(
+                                        return Icon(
                                           Icons.broken_image_outlined,
                                           size: 56,
-                                          color: AppTheme.neonGreen,
+                                          color: context.theme.neonGreen,
                                         );
                                       },
                                     )
-                                  : const Icon(
+                                  : Icon(
                                       Icons.image,
                                       size: 64,
-                                      color: AppTheme.neonGreen,
+                                      color: context.theme.neonGreen,
                                     ),
                             ),
                           ),
@@ -226,8 +226,8 @@ class ProjectsSection extends StatelessWidget {
                 // Project Title
                 Text(
                   project.title,
-                  style: AppTheme.headingSmall.copyWith(
-                    color: AppTheme.textPrimary,
+                  style: context.theme.headingSmall.copyWith(
+                    color: context.theme.textPrimary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -239,8 +239,8 @@ class ProjectsSection extends StatelessWidget {
                   project.description,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
-                  style: AppTheme.bodyMedium.copyWith(
-                    color: AppTheme.textSecondary,
+                  style: context.theme.bodyMedium.copyWith(
+                    color: context.theme.textSecondary,
                     height: 1.4,
                   ),
                 ),
@@ -260,17 +260,17 @@ class ProjectsSection extends StatelessWidget {
                     return Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
-                        color: AppTheme.neonGreen.withOpacity(0.1),
+                        color: context.theme.neonGreen.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(12),
                         border: Border.all(
-                          color: AppTheme.neonGreen.withOpacity(0.3),
+                          color: context.theme.neonGreen.withOpacity(0.3),
                           width: 1,
                         ),
                       ),
                       child: Text(
                         tech,
-                        style: AppTheme.bodySmall.copyWith(
-                          color: AppTheme.neonGreen,
+                        style: context.theme.bodySmall.copyWith(
+                          color: context.theme.neonGreen,
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -328,7 +328,7 @@ class ProjectsSection extends StatelessWidget {
                       );
                     },
                     style: OutlinedButton.styleFrom(
-                      side: const BorderSide(color: AppTheme.neonGreen),
+                      side: BorderSide(color: context.theme.neonGreen),
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -348,8 +348,8 @@ class ProjectsSection extends StatelessWidget {
                   child: ElevatedButton(
                     onPressed: () => _launchUrl(project.githubUrl!),
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.neonGreen,
-                      foregroundColor: AppTheme.primaryDark,
+                      backgroundColor: context.theme.neonGreen,
+                      foregroundColor: context.theme.primaryDark,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(8),
@@ -365,7 +365,7 @@ class ProjectsSection extends StatelessWidget {
                         child: OutlinedButton(
                           onPressed: () => _launchUrl(project.liveUrl!),
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppTheme.neonGreen),
+                            side: BorderSide(color: context.theme.neonGreen),
                             padding: const EdgeInsets.symmetric(vertical: 12),
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
@@ -389,8 +389,8 @@ class ProjectsSection extends StatelessWidget {
                   // Project Title
                   Text(
                     project.title,
-                    style: AppTheme.headingSmall.copyWith(
-                      color: AppTheme.textPrimary,
+                    style: context.theme.headingSmall.copyWith(
+                      color: context.theme.textPrimary,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -400,8 +400,8 @@ class ProjectsSection extends StatelessWidget {
                     project.description,
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
-                    style: AppTheme.bodyMedium.copyWith(
-                      color: AppTheme.textSecondary,
+                    style: context.theme.bodyMedium.copyWith(
+                      color: context.theme.textSecondary,
                       height: 1.4,
                     ),
                   ),
@@ -414,17 +414,17 @@ class ProjectsSection extends StatelessWidget {
                       return Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                         decoration: BoxDecoration(
-                          color: AppTheme.neonGreen.withOpacity(0.1),
+                          color: context.theme.neonGreen.withOpacity(0.1),
                           borderRadius: BorderRadius.circular(12),
                           border: Border.all(
-                            color: AppTheme.neonGreen.withOpacity(0.3),
+                            color: context.theme.neonGreen.withOpacity(0.3),
                             width: 1,
                           ),
                         ),
                         child: Text(
                           tech,
-                          style: AppTheme.bodySmall.copyWith(
-                            color: AppTheme.neonGreen,
+                          style: context.theme.bodySmall.copyWith(
+                            color: context.theme.neonGreen,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -476,7 +476,7 @@ class ProjectsSection extends StatelessWidget {
                         );
                       },
                       style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: AppTheme.neonGreen),
+                        side: BorderSide(color: context.theme.neonGreen),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
@@ -494,8 +494,8 @@ class ProjectsSection extends StatelessWidget {
                           child: ElevatedButton(
                             onPressed: () => _launchUrl(project.githubUrl!),
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: AppTheme.neonGreen,
-                              foregroundColor: AppTheme.primaryDark,
+                              backgroundColor: context.theme.neonGreen,
+                              foregroundColor: context.theme.primaryDark,
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),
@@ -510,7 +510,7 @@ class ProjectsSection extends StatelessWidget {
                           child: OutlinedButton(
                             onPressed: () => _launchUrl(project.liveUrl!),
                             style: OutlinedButton.styleFrom(
-                              side: const BorderSide(color: AppTheme.neonGreen),
+                              side: BorderSide(color: context.theme.neonGreen),
                               padding: const EdgeInsets.symmetric(vertical: 12),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(8),

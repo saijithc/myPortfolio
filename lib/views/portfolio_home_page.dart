@@ -9,8 +9,8 @@ import 'sections/services_section.dart';
 import 'sections/experience_section.dart';
 import 'sections/projects_section.dart';
 import 'sections/why_hire_section.dart';
+import 'sections/hobbies_section.dart';
 import 'sections/footer_section.dart';
-import '../widgets/scroll_transition_effect.dart';
 
 class PortfolioHomePage extends StatelessWidget {
   const PortfolioHomePage({super.key});
@@ -78,6 +78,12 @@ class PortfolioHomePage extends StatelessWidget {
                   ScrollTriggeredLoadingWidget(
                     key: viewModel.whyHireKey,
                     child: const WhyHireSection(),
+                  ),
+                  
+                  // Hobbies Section
+                  ScrollTriggeredLoadingWidget(
+                    key: viewModel.hobbiesKey,
+                    child: const HobbiesSection(),
                   ),
                   
                   // Pricing Section

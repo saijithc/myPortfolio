@@ -19,14 +19,14 @@ class ContactSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'Get In Touch',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -37,7 +37,7 @@ class ContactSection extends StatelessWidget {
           // Section Subtitle
           textSemiBoldLarge(
             text: 'Let\'s discuss your project',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -91,12 +91,13 @@ class ContactSection extends StatelessWidget {
         children: [
           textBoldDefault(
             text: 'Contact Information',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
           ),
           
           const SizedBox(height: 24),
           
           _buildContactItem(
+            context,
             Icons.person,
             'Name',
             contactInfo.name,
@@ -105,6 +106,7 @@ class ContactSection extends StatelessWidget {
           const SizedBox(height: 20),
           
           _buildContactItem(
+            context,
             Icons.email,
             'Email',
             contactInfo.email,
@@ -114,6 +116,7 @@ class ContactSection extends StatelessWidget {
           const SizedBox(height: 20),
           
           _buildContactItem(
+            context,
             Icons.phone,
             'Phone',
             contactInfo.phone,
@@ -123,6 +126,7 @@ class ContactSection extends StatelessWidget {
           const SizedBox(height: 20),
           
           _buildContactItem(
+            context,
             Icons.location_on,
             'Location',
             contactInfo.location,
@@ -133,7 +137,7 @@ class ContactSection extends StatelessWidget {
           // Social Links
           textSemiBoldLarge(
             text: 'Connect with me',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
           ),
           
           const SizedBox(height: 16),
@@ -141,12 +145,14 @@ class ContactSection extends StatelessWidget {
           Row(
             children: [
               _buildSocialButton(
+                context,
                 'GitHub',
                 Icons.code,
                 () => _launchUrl('https://${contactInfo.github}'),
               ),
               const SizedBox(width: 16),
               _buildSocialButton(
+                context,
                 'LinkedIn',
                 Icons.work,
                 () => _launchUrl('https://${contactInfo.linkedin}'),
@@ -159,6 +165,7 @@ class ContactSection extends StatelessWidget {
   }
 
   Widget _buildContactItem(
+    BuildContext context,
     IconData icon,
     String label,
     String value, {
@@ -173,7 +180,7 @@ class ContactSection extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: AppTheme.neonGreen,
+              color: context.theme.neonGreen,
               size: 20,
             ),
             const SizedBox(width: 16),
@@ -183,21 +190,21 @@ class ContactSection extends StatelessWidget {
                 children: [
                   textRegularSmall(
                     text: label,
-                    color: AppTheme.textTertiary,
+                    color: context.theme.textTertiary,
                   ),
                   const SizedBox(height: 4),
                   textCustom(
                     text: value,
-                    color: AppTheme.textPrimary,
+                    color: context.theme.textPrimary,
                     fontWeight: onTap != null ? FontWeight.w500 : FontWeight.normal,
                   ),
                 ],
               ),
             ),
             if (onTap != null)
-              const Icon(
+              Icon(
                 Icons.open_in_new,
-                color: AppTheme.neonGreen,
+                color: context.theme.neonGreen,
                 size: 18,
               ),
           ],
@@ -206,7 +213,7 @@ class ContactSection extends StatelessWidget {
     );
   }
 
-  Widget _buildSocialButton(String label, IconData icon, VoidCallback onTap) {
+  Widget _buildSocialButton(BuildContext context, String label, IconData icon, VoidCallback onTap) {
     return Expanded(
       child: InkWell(
         onTap: onTap,
@@ -214,20 +221,20 @@ class ContactSection extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.neonGreen.withOpacity(0.3)),
+            border: Border.all(color: context.theme.neonGreen.withValues(alpha: 0.3)),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
             children: [
               Icon(
                 icon,
-                color: AppTheme.neonGreen,
+                color: context.theme.neonGreen,
                 size: 24,
               ),
               const SizedBox(height: 8),
               textMediumDefault(
                 text: label,
-                color: AppTheme.neonGreen,
+                color: context.theme.neonGreen,
                 textAlign: TextAlign.center,
               ),
             ],
@@ -249,7 +256,7 @@ class ContactSection extends StatelessWidget {
               children: [
                 textBoldDefault(
                   text: 'Send me a message',
-                  color: AppTheme.textPrimary,
+                  color: context.theme.textPrimary,
                 ),
                 
                 const SizedBox(height: 24),
@@ -300,25 +307,25 @@ class ContactSection extends StatelessWidget {
                         ? null 
                         : viewModel.submitContactForm,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.neonGreen,
-                      foregroundColor: AppTheme.primaryDark,
+                      backgroundColor: context.theme.neonGreen,
+                      foregroundColor: context.theme.primaryDark,
                       padding: const EdgeInsets.symmetric(vertical: 16),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                       ),
                     ),
                     child: viewModel.isSubmittingContact
-                        ? const SizedBox(
+                        ? SizedBox(
                             width: 20,
                             height: 20,
                             child: CircularProgressIndicator(
-                              color: AppTheme.primaryDark,
+                              color: context.theme.primaryDark,
                               strokeWidth: 2,
                             ),
                           )
                         : textBoldDefault(
                             text: 'Send Message',
-                            color: AppTheme.primaryDark,
+                            color: context.theme.primaryDark,
                           ),
                   ),
                 ),

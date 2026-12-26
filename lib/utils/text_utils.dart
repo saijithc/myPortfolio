@@ -18,7 +18,7 @@ const FontWeight fontWeightBold = FontWeight.w700;
 const FontWeight fontWeightExtraBold = FontWeight.w800;
 const FontWeight fontWeightBlack = FontWeight.w900;
 
-// Utility function to create a text widget dynamically
+// Utility function to create a text widget with Poppins (for headings)
 Widget styledText({
   required String text,
   required Color color,
@@ -43,7 +43,32 @@ Widget styledText({
   );
 }
 
-/// Text widget with font size 12 and weight Regular (w400)
+// Utility function to create body text with Inter (for body text)
+Widget styledBodyText({
+  required String text,
+  required Color color,
+  double fontSize = fontSizeDefault,
+  FontWeight fontWeight = fontWeightRegular,
+  TextAlign textAlign = TextAlign.start,
+  TextOverflow? overflow,
+  int? maxLines,
+  TextDecoration? decoration,
+}) {
+  return Text(
+    text,
+    textAlign: textAlign,
+    overflow: overflow,
+    maxLines: maxLines,
+    style: GoogleFonts.inter(
+      color: color,
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      decoration: decoration,
+    ),
+  );
+}
+
+/// Text widget with font size 12 and weight Regular (w400) - Uses Inter for body text
 Widget textRegularMicro({
   required String text,
   required Color color,
@@ -52,7 +77,7 @@ Widget textRegularMicro({
   int? maxLines,
   TextDecoration? decoration,
 }) =>
-    styledText(
+    styledBodyText(
       text: text,
       color: color,
       overflow: overflow,
@@ -63,7 +88,7 @@ Widget textRegularMicro({
       decoration: decoration,
     );
 
-/// Text widget with font size 14 and weight Regular (w400)
+/// Text widget with font size 14 and weight Regular (w400) - Uses Inter for body text
 Widget textRegularSmall({
   required String text,
   required Color color,
@@ -72,7 +97,7 @@ Widget textRegularSmall({
   int? maxLines,
   TextDecoration? decoration,
 }) =>
-    styledText(
+    styledBodyText(
       text: text,
       color: color,
       overflow: overflow,
@@ -83,7 +108,7 @@ Widget textRegularSmall({
       decoration: decoration,
     );
 
-/// Text widget with font size 16 and weight Regular (w400)
+/// Text widget with font size 16 and weight Regular (w400) - Uses Inter for body text
 Widget textRegularDefault({
   required String text,
   required Color color,
@@ -92,7 +117,7 @@ Widget textRegularDefault({
   int? maxLines,
   TextDecoration? decoration,
 }) =>
-    styledText(
+    styledBodyText(
       text: text,
       color: color,
       overflow: overflow,
@@ -103,7 +128,7 @@ Widget textRegularDefault({
       decoration: decoration,
     );
 
-/// Text widget with font size 18 and weight Regular (w400)
+/// Text widget with font size 18 and weight Regular (w400) - Uses Inter for body text
 Widget textRegularLarge({
   required String text,
   required Color color,
@@ -112,7 +137,7 @@ Widget textRegularLarge({
   int? maxLines,
   TextDecoration? decoration,
 }) =>
-    styledText(
+    styledBodyText(
       text: text,
       color: color,
       overflow: overflow,

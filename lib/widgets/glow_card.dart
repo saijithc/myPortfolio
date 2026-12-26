@@ -35,7 +35,7 @@ class _GlowCardState extends State<GlowCard>
   void initState() {
     super.initState();
     _controller = AnimationController(
-      duration: AppTheme.normalAnimation,
+      duration: context.theme.normalAnimation,
       vsync: this,
     );
     _glowAnimation = Tween<double>(
@@ -43,7 +43,7 @@ class _GlowCardState extends State<GlowCard>
       end: 1.0,
     ).animate(CurvedAnimation(
       parent: _controller,
-      curve: AppTheme.defaultCurve,
+      curve: context.theme.defaultCurve,
     ));
   }
 
@@ -82,20 +82,20 @@ class _GlowCardState extends State<GlowCard>
             height: widget.height,
             margin: widget.margin,
             decoration: BoxDecoration(
-              gradient: AppTheme.cardGradient,
+              gradient: context.theme.cardGradient,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: AppTheme.neonGreen.withOpacity(borderOpacity),
+                color: context.theme.neonGreen.withOpacity(borderOpacity),
                 width: 1,
               ),
               boxShadow: [
                 BoxShadow(
-                  color: AppTheme.neonGreen.withOpacity(shadowOpacity),
+                  color: context.theme.neonGreen.withOpacity(shadowOpacity),
                   blurRadius: 20 + (glowIntensity * 20),
                   offset: Offset(0, 8 + (glowIntensity * 8)),
                 ),
                 BoxShadow(
-                  color: AppTheme.neonGreen.withOpacity(shadowOpacity * 0.5),
+                  color: context.theme.neonGreen.withOpacity(shadowOpacity * 0.5),
                   blurRadius: 40 + (glowIntensity * 40),
                   offset: Offset(0, 16 + (glowIntensity * 16)),
                 ),

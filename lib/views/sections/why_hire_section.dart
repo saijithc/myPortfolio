@@ -16,14 +16,14 @@ class WhyHireSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'Why Hire Me?',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -34,7 +34,7 @@ class WhyHireSection extends StatelessWidget {
           // Section Subtitle
           textSemiBoldLarge(
             text: 'What sets me apart from others',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -117,7 +117,7 @@ class WhyHireSection extends StatelessWidget {
           // Icon
           textCustom(
             text: reason['icon'],
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             fontSize: 40,
           ),
           
@@ -127,8 +127,8 @@ class WhyHireSection extends StatelessWidget {
           AnimatedCounter(
             value: reason['value'],
             suffix: reason['suffix'],
-            textStyle: AppTheme.headingMedium.copyWith(
-              color: AppTheme.neonGreen,
+            textStyle: context.theme.headingMedium.copyWith(
+              color: context.theme.neonGreen,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -138,7 +138,7 @@ class WhyHireSection extends StatelessWidget {
           // Subtitle
           textMediumSmall(
             text: reason['subtitle'],
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
           ),
           
           const SizedBox(height: 16),
@@ -146,7 +146,7 @@ class WhyHireSection extends StatelessWidget {
           // Title
           textBoldDefault(
             text: reason['title'],
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             textAlign: TextAlign.center,
           ),
           
@@ -155,7 +155,7 @@ class WhyHireSection extends StatelessWidget {
           // Description
           textRegularDefault(
             text: reason['description'],
-            color: AppTheme.textSecondary,
+            color: context.theme.textSecondary,
             textAlign: TextAlign.center,
           ),
         ],

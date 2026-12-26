@@ -6,7 +6,9 @@ import '../../constants/app_constants.dart';
 import '../../constants/app_theme.dart';
 import '../../widgets/typing_animation.dart';
 import '../../utils/text_utils.dart';
+import '../../utils/pdf_downloader.dart';
 import '../../view_models/portfolio_view_model.dart';
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 
 class HeaderSection extends StatelessWidget {
   final ScrollController scrollController;
@@ -34,32 +36,43 @@ class HeaderSection extends StatelessWidget {
                 // Logo
                 textBoldDefault(
                   text: AppConstants.appName,
-                  color: AppTheme.neonGreen,
+                  color: context.theme.neonGreen,
                 ),
                 
                 // Navigation Menu
                 if (!isMobile) ...[
                   Row(
-                    children: AppConstants.navigationItems.map<Widget>((item) {
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: TextButton(
-                          onPressed: () => _scrollToSection(context, item),
-                          child: textMediumDefault(
-                            text: item,
-                            color: AppTheme.textPrimary,
+                    children: [
+                      ...AppConstants.navigationItems.map<Widget>((item) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: TextButton(
+                            onPressed: () => _scrollToSection(context, item),
+                            child: textMediumDefault(
+                              text: item,
+                              color: context.theme.textPrimary,
+                            ),
                           ),
-                        ),
-                      );
-                    }).toList(),
+                        );
+                      }),
+                      const SizedBox(width: 16),
+                      _buildThemeSwitcher(),
+                    ],
                   ),
                 ] else ...[
-                  IconButton(
-                    onPressed: () => _showMobileMenu(context),
-                    icon: const Icon(
-                      Icons.menu,
-                      color: AppTheme.textPrimary,
-                    ),
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _buildThemeSwitcher(),
+                      const SizedBox(width: 8),
+                      IconButton(
+                        onPressed: () => _showMobileMenu(context),
+                        icon: Icon(
+                          Icons.menu,
+                          color: context.theme.textPrimary,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ],
@@ -83,12 +96,12 @@ class HeaderSection extends StatelessWidget {
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       border: Border.all(
-                        color: AppTheme.neonGreen,
+                        color: context.theme.neonGreen,
                         width: .6,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.neonGreen.withOpacity(0.3),
+                          color: context.theme.neonGreen.withOpacity(0.3),
                           blurRadius: 30,
                           spreadRadius: 5,
                         ),
@@ -101,10 +114,10 @@ class HeaderSection extends StatelessWidget {
                         height: double.infinity,
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
-                          return const Icon(
+                          return Icon(
                             Icons.person,
                             size: 80,
-                            color: AppTheme.neonGreen,
+                            color: context.theme.neonGreen,
                           );
                         },
                       ),
@@ -116,7 +129,7 @@ class HeaderSection extends StatelessWidget {
                   // Main Tagline
                   textCustom(
                     text: AppConstants.tagline,
-                    color: AppTheme.textPrimary,
+                    color: context.theme.textPrimary,
                     fontSize: isMobile ? 24 : 32,
                     fontWeight: FontWeight.bold,
                     textAlign: TextAlign.center,
@@ -127,8 +140,8 @@ class HeaderSection extends StatelessWidget {
                   // Animated Subtitle
                   TypingAnimation(
                     text: AppConstants.subtitle,
-                    textStyle: AppTheme.bodyLarge.copyWith(
-                      color: AppTheme.neonGreen,
+                    textStyle: context.theme.bodyLarge.copyWith(
+                      color: context.theme.neonGreen,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -150,6 +163,14 @@ class HeaderSection extends StatelessWidget {
                       () => _openLinkedIn(context),
                       isPrimary: false,
                     ),
+                    const SizedBox(height: 16),
+                    _buildCTAButton(
+                      context,
+                      'Download Resume',
+                      () => _downloadResume(context),
+                      isPrimary: false,
+                      icon: Icons.download,
+                    ),
                   ] else ...[
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -166,6 +187,14 @@ class HeaderSection extends StatelessWidget {
                           'Book a Meeting',
                           () => _openLinkedIn(context),
                           isPrimary: false,
+                        ),
+                        const SizedBox(width: 20),
+                        _buildCTAButton(
+                          context,
+                          'Download Resume',
+                          () => _downloadResume(context),
+                          isPrimary: false,
+                          icon: Icons.download,
                         ),
                       ],
                     ),
@@ -186,28 +215,61 @@ class HeaderSection extends StatelessWidget {
     String text,
     VoidCallback onPressed, {
     required bool isPrimary,
+    IconData? icon,
   }) {
     return SizedBox(
       width: ResponsiveBreakpoints.of(context).isMobile ? double.infinity : 200,
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: isPrimary ? AppTheme.neonGreen : Colors.transparent,
-          foregroundColor: isPrimary ? AppTheme.primaryDark : AppTheme.neonGreen,
+          backgroundColor: isPrimary ? context.theme.neonGreen : Colors.transparent,
+          foregroundColor: isPrimary ? context.theme.primaryDark : context.theme.neonGreen,
           side: isPrimary 
               ? null 
-              : const BorderSide(color: AppTheme.neonGreen, width: 2),
+              : BorderSide(color: context.theme.neonGreen, width: 2),
           padding: const EdgeInsets.symmetric(vertical: 16),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),
           ),
           elevation: isPrimary ? 8 : 0,
         ),
-        child: textBoldDefault(
-          text: text,
-          color: isPrimary ? AppTheme.primaryDark : AppTheme.neonGreen,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (icon != null) ...[
+              Icon(
+                icon,
+                size: 20,
+                color: isPrimary ? context.theme.primaryDark : context.theme.neonGreen,
+              ),
+              const SizedBox(width: 8),
+            ],
+            textBoldDefault(
+              text: text,
+              color: isPrimary ? context.theme.primaryDark : context.theme.neonGreen,
+            ),
+          ],
         ),
       ),
+    );
+  }
+
+  Widget _buildThemeSwitcher() {
+    return ThemeSwitcher.withTheme(
+      builder: (_, switcher, theme) {
+        final isLight = theme.brightness == Brightness.light;
+        return IconButton(
+          icon: Icon(
+            isLight ? Icons.dark_mode : Icons.light_mode,
+            color: isLight ? AppTheme.neonGreenDark : AppTheme.neonGreen,
+          ),
+          onPressed: () {
+            switcher.changeTheme(
+              theme: isLight ? AppTheme.darkTheme : AppTheme.lightTheme,
+            );
+          },
+        );
+      },
     );
   }
 
@@ -237,6 +299,9 @@ class HeaderSection extends StatelessWidget {
       case 'projects':
       case 'case studies':
         key = viewModel.projectsKey;
+        break;
+      case 'hobbies':
+        key = viewModel.hobbiesKey;
         break;
       case 'pricing':
         key = viewModel.pricingKey;
@@ -285,10 +350,45 @@ class HeaderSection extends StatelessWidget {
     }
   }
 
+  Future<void> _downloadResume(BuildContext context) async {
+    try {
+      final success = await downloadPdfFromAssets(
+        'assets/pdf/Saijith C .pdf',
+        'Saijith_C_Resume.pdf',
+      );
+      
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              success 
+                ? 'Resume downloaded successfully!' 
+                : 'Failed to download resume. Please try again.',
+            ),
+            backgroundColor: success 
+              ? context.theme.successColor 
+              : context.theme.errorColor,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text('Error downloading resume: $e'),
+            backgroundColor: context.theme.errorColor,
+            duration: const Duration(seconds: 2),
+          ),
+        );
+      }
+    }
+  }
+
   void _showMobileMenu(BuildContext context) {
     showModalBottomSheet(
       context: context,
-      backgroundColor: AppTheme.secondaryDark,
+      backgroundColor: context.theme.secondaryDark,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
@@ -300,7 +400,7 @@ class HeaderSection extends StatelessWidget {
             return ListTile(
               title: textRegularLarge(
                 text: item,
-                color: AppTheme.textPrimary,
+                color: context.theme.textPrimary,
               ),
               onTap: () {
                 Navigator.pop(context);

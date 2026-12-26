@@ -57,7 +57,7 @@ class _SkillsSectionState extends State<SkillsSection>
           // Section Title
           textCustom(
             text: 'Skills & Expertise',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -68,7 +68,7 @@ class _SkillsSectionState extends State<SkillsSection>
           // Section Subtitle
           textSemiBoldLarge(
             text: 'Technologies I work with',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -99,7 +99,7 @@ class _SkillsSectionState extends State<SkillsSection>
           padding: const EdgeInsets.all(32.0),
           child: textMediumLarge(
             text: "No skills to display.",
-            color: AppTheme.textSecondary,
+            color: context.theme.textSecondary,
             textAlign: TextAlign.center,
           ),
         ),
@@ -243,14 +243,14 @@ class _SkillsSectionState extends State<SkillsSection>
       height: size,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: AppTheme.cardGradient,
+        gradient: context.theme.cardGradient,
         border: Border.all(
-          color: AppTheme.neonGreen.withOpacity(0.4),
+          color: context.theme.neonGreen.withOpacity(0.4),
           width: 2,
         ),
         boxShadow: [
           BoxShadow(
-            color: AppTheme.neonGreen.withOpacity(0.15),
+            color: context.theme.neonGreen.withOpacity(0.15),
             blurRadius: 40,
             spreadRadius: 4,
           ),
@@ -299,14 +299,14 @@ class _SkillsSectionState extends State<SkillsSection>
                   height: size,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: AppTheme.cardGradient,
+                    gradient: context.theme.cardGradient,
                     border: Border.all(
-                      color: AppTheme.neonGreen.withOpacity(0.35),
+                      color: context.theme.neonGreen.withOpacity(0.35),
                       width: 1,
                     ),
                     boxShadow: [
                       BoxShadow(
-                        color: AppTheme.neonGreen.withOpacity(0.18),
+                        color: context.theme.neonGreen.withOpacity(0.18),
                         blurRadius: 20,
                         offset: const Offset(0, 8),
                       ),
@@ -328,7 +328,7 @@ class _SkillsSectionState extends State<SkillsSection>
                   width: size + 40,
                   child: textSemiBoldMicro(
                     text: skill.name,
-                    color: AppTheme.textPrimary,
+                    color: context.theme.textPrimary,
                     textAlign: TextAlign.center,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

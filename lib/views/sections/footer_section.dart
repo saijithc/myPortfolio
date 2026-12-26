@@ -45,7 +45,7 @@ class FooterSection extends StatelessWidget {
                     children: [
                       textBoldLarge(
                         text: 'Quick Links',
-                        color: AppTheme.textPrimary,
+                        color: context.theme.textPrimary,
                       ),
                       const SizedBox(height: 16),
                       ...AppConstants.navigationItems.map<Widget>((item) {
@@ -55,7 +55,7 @@ class FooterSection extends StatelessWidget {
                             onTap: () => _scrollToSection(context, item),
                             child: textRegularDefault(
                               text: item,
-                              color: AppTheme.textSecondary,
+                              color: context.theme.textSecondary,
                             ),
                           ),
                         );
@@ -74,7 +74,7 @@ class FooterSection extends StatelessWidget {
                     children: [
                       textBoldLarge(
                         text: 'Contact Info',
-                        color: AppTheme.textPrimary,
+                        color: context.theme.textPrimary,
                       ),
                       const SizedBox(height: 16),
                       _buildContactFooterItem(
@@ -125,7 +125,7 @@ class FooterSection extends StatelessWidget {
                   children: [
                     textBoldLarge(
                       text: 'Contact Info',
-                      color: AppTheme.textPrimary,
+                      color: context.theme.textPrimary,
                     ),
                     const SizedBox(height: 16),
                     _buildContactFooterItem(
@@ -166,7 +166,7 @@ class FooterSection extends StatelessWidget {
                   children: [
                     textBoldLarge(
                       text: 'Quick Links',
-                      color: AppTheme.textPrimary,
+                      color: context.theme.textPrimary,
                     ),
                     const SizedBox(height: 16),
                     Wrap(
@@ -177,7 +177,7 @@ class FooterSection extends StatelessWidget {
                           onTap: () => _scrollToSection(context, item),
                           child: textRegularDefault(
                             text: item,
-                            color: AppTheme.textSecondary,
+                            color: context.theme.textSecondary,
                           ),
                         );
                       }).toList(),
@@ -197,7 +197,7 @@ class FooterSection extends StatelessWidget {
               gradient: LinearGradient(
                 colors: [
                   Colors.transparent,
-                  AppTheme.neonGreen.withOpacity(0.3),
+                  context.theme.neonGreen.withOpacity(0.3),
                   Colors.transparent,
                 ],
               ),
@@ -209,7 +209,7 @@ class FooterSection extends StatelessWidget {
           // Copyright
           textRegularDefault(
             text: '© 2024 ${AppConstants.contactInfo.name}. All rights reserved.',
-            color: AppTheme.textTertiary,
+            color: context.theme.textTertiary,
             textAlign: TextAlign.center,
           ),
         ],
@@ -230,14 +230,14 @@ class FooterSection extends StatelessWidget {
           children: [
             Icon(
               icon,
-              color: AppTheme.neonGreen,
+              color: context.theme.neonGreen,
               size: 16,
             ),
             const SizedBox(width: 8),
             Expanded(
               child: textRegularSmall(
                 text: text,
-                color: AppTheme.textSecondary,
+                color: context.theme.textSecondary,
               ),
             ),
           ],

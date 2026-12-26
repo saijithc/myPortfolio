@@ -26,13 +26,13 @@ class ProjectDetailsPage extends StatelessWidget {
                         const SizedBox(height: 24),
                       _buildHeroImage(context, height: 420),
                       const SizedBox(height: 24),
-                      _buildTitleBlock(),
+                      _buildTitleBlock(context),
                       const SizedBox(height: 20),
-                      _buildTechnologiesBlock(),
+                      _buildTechnologiesBlock(context),
                       const SizedBox(height: 20),
-                      _buildFeaturesBlock(),
+                      _buildFeaturesBlock(context),
                       const SizedBox(height: 24),
-                      _buildLinksBlock(),
+                      _buildLinksBlock(context),
                     ],
                   )
                 : Row(
@@ -55,13 +55,13 @@ class ProjectDetailsPage extends StatelessWidget {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                                   const SizedBox(height: 60),
-                            _buildTitleBlock(),
+                            _buildTitleBlock(context),
                             const SizedBox(height: 20),
-                            _buildTechnologiesBlock(),
+                            _buildTechnologiesBlock(context),
                             const SizedBox(height: 20),
-                            _buildFeaturesBlock(limit: 12),
+                            _buildFeaturesBlock(context, limit: 12),
                             const SizedBox(height: 24),
-                            _buildLinksBlock(),
+                            _buildLinksBlock(context),
                           ],
                         ),
                       ),
@@ -81,7 +81,7 @@ class ProjectDetailsPage extends StatelessWidget {
           }, icon: const Icon(Icons.arrow_back_ios_rounded)),
           Text(
             project.title,
-            style: AppTheme.headingSmall.copyWith(color: AppTheme.textPrimary),
+            style: context.theme.headingSmall.copyWith(color: context.theme.textPrimary),
           ),
         ],
       );
@@ -99,7 +99,7 @@ class ProjectDetailsPage extends StatelessWidget {
               tag: 'project-image-${project.imageUrl}',
               child: project.imageUrl.isNotEmpty
                   ? Image.asset(project.imageUrl, fit: BoxFit.cover)
-                  : const Icon(Icons.image, size: 64, color: AppTheme.neonGreen),
+                  : Icon(Icons.image, size: 64, color: context.theme.neonGreen),
             ),
           ),
         ),
@@ -107,30 +107,30 @@ class ProjectDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTitleBlock() {
+  Widget _buildTitleBlock(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           project.title,
-          style: AppTheme.headingSmall.copyWith(
-            color: AppTheme.textPrimary,
+          style: context.theme.headingSmall.copyWith(
+            color: context.theme.textPrimary,
             fontWeight: FontWeight.bold,
           ),
         ),
         const SizedBox(height: 10),
         Text(
           project.description,
-          style: AppTheme.bodyMedium.copyWith(
-            color: AppTheme.textSecondary,
+          style: context.theme.bodyMedium.copyWith(
+            color: context.theme.textSecondary,
             height: 1.4,
           ),
         ),
         const SizedBox(height: 12),
         Text(
           project.longDescription,
-          style: AppTheme.bodySmall.copyWith(
-            color: AppTheme.textTertiary,
+          style: context.theme.bodySmall.copyWith(
+            color: context.theme.textTertiary,
             height: 1.5,
           ),
         ),
@@ -138,14 +138,14 @@ class ProjectDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildTechnologiesBlock() {
+  Widget _buildTechnologiesBlock(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Technologies',
-          style: AppTheme.bodyMedium.copyWith(
-            color: AppTheme.textPrimary,
+          style: context.theme.bodyMedium.copyWith(
+            color: context.theme.textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -157,17 +157,17 @@ class ProjectDetailsPage extends StatelessWidget {
             return Container(
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
               decoration: BoxDecoration(
-                color: AppTheme.neonGreen.withOpacity(0.1),
+                color: context.theme.neonGreen.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppTheme.neonGreen.withOpacity(0.3),
+                  color: context.theme.neonGreen.withOpacity(0.3),
                   width: 1,
                 ),
               ),
               child: Text(
                 tech,
-                style: AppTheme.bodySmall.copyWith(
-                  color: AppTheme.neonGreen,
+                style: context.theme.bodySmall.copyWith(
+                  color: context.theme.neonGreen,
                   fontWeight: FontWeight.w600,
                 ),
               ),
@@ -178,15 +178,15 @@ class ProjectDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildFeaturesBlock({int? limit}) {
+  Widget _buildFeaturesBlock(BuildContext context, {int? limit}) {
     final items = limit != null ? project.features.take(limit) : project.features;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           'Highlights',
-          style: AppTheme.bodyMedium.copyWith(
-            color: AppTheme.textPrimary,
+          style: context.theme.bodyMedium.copyWith(
+            color: context.theme.textPrimary,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -202,7 +202,7 @@ class ProjectDetailsPage extends StatelessWidget {
                   width: 6,
                   height: 6,
                   decoration: const BoxDecoration(
-                    color: AppTheme.neonGreen,
+                    color: context.theme.neonGreen,
                     shape: BoxShape.circle,
                   ),
                 ),
@@ -210,8 +210,8 @@ class ProjectDetailsPage extends StatelessWidget {
                 Expanded(
                   child: Text(
                     feature,
-                    style: AppTheme.bodySmall.copyWith(
-                      color: AppTheme.textSecondary,
+                    style: context.theme.bodySmall.copyWith(
+                      color: context.theme.textSecondary,
                       height: 1.5,
                     ),
                   ),
@@ -224,25 +224,28 @@ class ProjectDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _buildLinksBlock() {
+  Widget _buildLinksBlock(BuildContext context) {
     return Wrap(
       spacing: 12,
       runSpacing: 12,
       children: [
         if (project.androidUrl != null)
           _linkButton(
+            context: context,
             icon: Icons.android,
             label: 'Android',
             onTap: () => _launch(project.androidUrl!),
           ),
         if (project.iosUrl != null)
           _linkButton(
+            context: context,
             icon: Icons.apple,
             label: 'iOS',
             onTap: () => _launch(project.iosUrl!),
           ),
         if (project.webUrl != null)
           _linkButton(
+            context: context,
             icon: Icons.public,
             label: 'Web',
             onTap: () => _launch(project.webUrl!),
@@ -251,7 +254,7 @@ class ProjectDetailsPage extends StatelessWidget {
     );
   }
 
-  Widget _linkButton({required IconData icon, required String label, required VoidCallback onTap}) {
+  Widget _linkButton({required BuildContext context, required IconData icon, required String label, required VoidCallback onTap}) {
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(10),
@@ -259,18 +262,18 @@ class ProjectDetailsPage extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: AppTheme.neonGreen.withOpacity(0.35), width: 1),
-          color: AppTheme.neonGreen.withOpacity(0.08),
+          border: Border.all(color: context.theme.neonGreen.withOpacity(0.35), width: 1),
+          color: context.theme.neonGreen.withOpacity(0.08),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18, color: AppTheme.neonGreen),
+            Icon(icon, size: 18, color: context.theme.neonGreen),
             const SizedBox(width: 8),
             Text(
               label,
-              style: AppTheme.bodySmall.copyWith(
-                color: AppTheme.neonGreen,
+              style: context.theme.bodySmall.copyWith(
+                color: context.theme.neonGreen,
                 fontWeight: FontWeight.w600,
               ),
             ),

@@ -18,30 +18,30 @@ class AboutSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'About Me',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           // Section Subtitle
           textSemiBoldLarge(
             text: 'Get to know me better',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
-          
+
           const SizedBox(height: 60),
-          
+
           // Content Row
           if (isMobile) ...[
             _buildMobileLayout(context),
@@ -54,9 +54,9 @@ class AboutSection extends StatelessWidget {
                   // flex: 2,
                   child: _buildAboutText(context),
                 ),
-                
+
                 // const SizedBox(width: 60),
-                
+
                 // Right Column - Contact Info
                 // Expanded(
                 //   flex: 1,
@@ -65,9 +65,9 @@ class AboutSection extends StatelessWidget {
               ],
             ),
           ],
-          
+
           const SizedBox(height: 80),
-          
+
           // Achievement Counters
           _buildAchievementCounters(context),
         ],
@@ -91,33 +91,30 @@ class AboutSection extends StatelessWidget {
       children: [
         textRegularLarge(
           text: AppConstants.aboutSummary,
-          color: AppTheme.textSecondary,
+          color: context.theme.textSecondary,
           textAlign: TextAlign.center,
         ),
-        
+
         const SizedBox(height: 30),
-        
+
         // Location
         Row(
           children: [
-            const Icon(
-              Icons.location_on,
-              color: AppTheme.neonGreen,
-              size: 20,
-            ),
+            Icon(Icons.location_on, color: context.theme.neonGreen, size: 20),
             const SizedBox(width: 8),
             textCustom(
               text: AppConstants.contactInfo.location,
-              color: AppTheme.textPrimary,
+              color: context.theme.textPrimary,
             ),
           ],
         ),
       ],
     );
   }
- Widget _buildContactInfo(BuildContext context) {
+
+  Widget _buildContactInfo(BuildContext context) {
     final contactInfo = AppConstants.contactInfo;
-    
+
     return GlowCard(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -125,62 +122,63 @@ class AboutSection extends StatelessWidget {
         children: [
           textBoldDefault(
             text: 'Contact Information',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
           ),
-          
+
           const SizedBox(height: 24),
-          
-          _buildContactItem(
-            Icons.person,
-            'Name',
-            contactInfo.name,
-          ),
-          
+
+          _buildContactItem(context, Icons.person, 'Name', contactInfo.name),
+
           const SizedBox(height: 20),
-          
+
           _buildContactItem(
+            context,
             Icons.email,
             'Email',
             contactInfo.email,
             onTap: () => _launchEmail(contactInfo.email),
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           _buildContactItem(
+            context,
             Icons.phone,
             'Phone',
             contactInfo.phone,
             onTap: () => _launchPhone(contactInfo.phone),
           ),
-          
+
           const SizedBox(height: 20),
-          
+
           _buildContactItem(
+            context,
             Icons.location_on,
             'Location',
             contactInfo.location,
           ),
-          
+
           const SizedBox(height: 32),
-          
+
           // Social Links
           textSemiBoldLarge(
             text: 'Connect with me',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
           ),
-          
+
           const SizedBox(height: 16),
-          
+
           Row(
             children: [
               _buildSocialButton(
+                context,
                 'GitHub',
                 Icons.code,
                 () => _launchUrl('https://${contactInfo.github}'),
               ),
               const SizedBox(width: 16),
               _buildSocialButton(
+                context,
                 'LinkedIn',
                 Icons.work,
                 () => _launchUrl('https://${contactInfo.linkedin}'),
@@ -191,7 +189,8 @@ class AboutSection extends StatelessWidget {
       ),
     );
   }
- Widget _buildSocialButton(String label, IconData icon, VoidCallback onTap) {
+
+  Widget _buildSocialButton(BuildContext context, String label, IconData icon, VoidCallback onTap) {
     return Expanded(
       child: InkWell(
         onTap: onTap,
@@ -199,20 +198,16 @@ class AboutSection extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(vertical: 16),
           decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.neonGreen.withOpacity(0.3)),
+            border: Border.all(color: context.theme.neonGreen.withOpacity(0.3)),
             borderRadius: BorderRadius.circular(12),
           ),
           child: Column(
             children: [
-              Icon(
-                icon,
-                color: AppTheme.neonGreen,
-                size: 24,
-              ),
+              Icon(icon, color: context.theme.neonGreen, size: 24),
               const SizedBox(height: 8),
               textMediumDefault(
                 text: label,
-                color: AppTheme.neonGreen,
+                color: context.theme.neonGreen,
                 textAlign: TextAlign.center,
               ),
             ],
@@ -223,7 +218,7 @@ class AboutSection extends StatelessWidget {
   }
   // Widget _buildContactInfo(BuildContext context) {
   //   final contactInfo = AppConstants.contactInfo;
-    
+
   //   return GlowCard(
   //     padding: const EdgeInsets.all(24),
   //     child: Column(
@@ -231,48 +226,48 @@ class AboutSection extends StatelessWidget {
   //       children: [
   //         Text(
   //           'Contact Information',
-  //           style: AppTheme.headingSmall.copyWith(
-  //             color: AppTheme.textPrimary,
+  //           style: context.theme.headingSmall.copyWith(
+  //             color: context.theme.textPrimary,
   //             fontWeight: FontWeight.bold,
   //           ),
   //         ),
-          
+
   //         const SizedBox(height: 24),
-          
+
   //         _buildContactItem(
   //           Icons.person,
   //           'Name',
   //           contactInfo.name,
   //         ),
-          
+
   //         const SizedBox(height: 16),
-          
+
   //         _buildContactItem(
   //           Icons.email,
   //           'Email',
   //           contactInfo.email,
   //           onTap: () => _launchEmail(contactInfo.email),
   //         ),
-          
+
   //         const SizedBox(height: 16),
-          
+
   //         _buildContactItem(
   //           Icons.phone,
   //           'Phone',
   //           contactInfo.phone,
   //           onTap: () => _launchPhone(contactInfo.phone),
   //         ),
-          
+
   //         const SizedBox(height: 16),
-          
+
   //         _buildContactItem(
   //           Icons.location_on,
   //           'Location',
   //           contactInfo.location,
   //         ),
-          
+
   //         const SizedBox(height: 24),
-          
+
   //         // Social Links
   //         Row(
   //           children: [
@@ -293,6 +288,7 @@ class AboutSection extends StatelessWidget {
   // }
 
   Widget _buildContactItem(
+    BuildContext context,
     IconData icon,
     String label,
     String value, {
@@ -305,11 +301,7 @@ class AboutSection extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 4),
         child: Row(
           children: [
-            Icon(
-              icon,
-              color: AppTheme.neonGreen,
-              size: 18,
-            ),
+            Icon(icon, color: context.theme.neonGreen, size: 18),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
@@ -317,30 +309,28 @@ class AboutSection extends StatelessWidget {
                 children: [
                   textRegularSmall(
                     text: label,
-                    color: AppTheme.textTertiary,
+                    color: context.theme.textTertiary,
                   ),
                   const SizedBox(height: 2),
                   textCustom(
                     text: value,
-                    color: AppTheme.textPrimary,
-                    fontWeight: onTap != null ? FontWeight.w500 : FontWeight.normal,
+                    color: context.theme.textPrimary,
+                    fontWeight: onTap != null
+                        ? FontWeight.w500
+                        : FontWeight.normal,
                   ),
                 ],
               ),
             ),
             if (onTap != null)
-              const Icon(
-                Icons.open_in_new,
-                color: AppTheme.neonGreen,
-                size: 16,
-              ),
+              Icon(Icons.open_in_new, color: context.theme.neonGreen, size: 16),
           ],
         ),
       ),
     );
   }
 
-  Widget _buildSocialIcon(String tooltip, VoidCallback onTap) {
+  Widget _buildSocialIcon(BuildContext context, String tooltip, VoidCallback onTap) {
     return Tooltip(
       message: tooltip,
       child: InkWell(
@@ -349,14 +339,10 @@ class AboutSection extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            border: Border.all(color: AppTheme.neonGreen.withOpacity(0.3)),
+            border: Border.all(color: context.theme.neonGreen.withOpacity(0.3)),
             borderRadius: BorderRadius.circular(8),
           ),
-          child: Icon(
-            Icons.code,
-            color: AppTheme.neonGreen,
-            size: 20,
-          ),
+          child: Icon(Icons.code, color: context.theme.neonGreen, size: 20),
         ),
       ),
     );
@@ -370,18 +356,20 @@ class AboutSection extends StatelessWidget {
       children: [
         textBoldDefault(
           text: 'My Achievements',
-          color: AppTheme.textPrimary,
+          color: context.theme.textPrimary,
           textAlign: TextAlign.center,
         ),
-        
+
         const SizedBox(height: 40),
-        
+
         if (isMobile) ...[
           // Mobile Layout - Single Column
-          ...achievements.map<Widget>((achievement) => Padding(
-            padding: const EdgeInsets.only(bottom: 24),
-            child: _buildAchievementCard(achievement),
-          )),
+          ...achievements.map<Widget>(
+            (achievement) => Padding(
+              padding: const EdgeInsets.only(bottom: 24),
+              child: _buildAchievementCard(context, achievement),
+            ),
+          ),
         ] else ...[
           // Desktop Layout - Grid
           GridView.builder(
@@ -395,7 +383,7 @@ class AboutSection extends StatelessWidget {
             ),
             itemCount: achievements.length,
             itemBuilder: (context, index) {
-              return _buildAchievementCard(achievements[index]);
+              return _buildAchievementCard(context, achievements[index]);
             },
           ),
         ],
@@ -403,7 +391,7 @@ class AboutSection extends StatelessWidget {
     );
   }
 
-  Widget _buildAchievementCard(achievement) {
+  Widget _buildAchievementCard(BuildContext context, dynamic achievement) {
     return GlowCard(
       padding: const EdgeInsets.all(16),
       child: Column(
@@ -411,31 +399,31 @@ class AboutSection extends StatelessWidget {
         children: [
           textCustom(
             text: achievement.icon,
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             fontSize: 28,
           ),
-          
+
           const SizedBox(height: 12),
-          
+
           AnimatedCounter(
             value: achievement.value,
             suffix: achievement.suffix,
-            textStyle: AppTheme.headingMedium.copyWith(
-              color: AppTheme.neonGreen,
+            textStyle: context.theme.headingMedium.copyWith(
+              color: context.theme.neonGreen,
               fontWeight: FontWeight.bold,
             ),
           ),
-          
+
           const SizedBox(height: 6),
-          
+
           textSemiBoldDefault(
             text: achievement.title,
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             textAlign: TextAlign.center,
           ),
-          
+
           const SizedBox(height: 2),
-          
+
           textRegularSmall(
             text: achievement.description,
             color: AppTheme.textSecondary,

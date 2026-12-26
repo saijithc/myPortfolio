@@ -17,14 +17,14 @@ class ExperienceSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'Work Experience',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -35,7 +35,7 @@ class ExperienceSection extends StatelessWidget {
           // Section Subtitle
           textSemiBoldLarge(
             text: 'My professional journey',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -73,11 +73,11 @@ class ExperienceSection extends StatelessWidget {
                     width: 16,
                     height: 16,
                     decoration: BoxDecoration(
-                      color: AppTheme.neonGreen,
+                      color: context.theme.neonGreen,
                       shape: BoxShape.circle,
                       boxShadow: [
                         BoxShadow(
-                          color: AppTheme.neonGreen.withOpacity(0.3),
+                          color: context.theme.neonGreen.withOpacity(0.3),
                           blurRadius: 8,
                           spreadRadius: 2,
                         ),
@@ -92,7 +92,7 @@ class ExperienceSection extends StatelessWidget {
                       height: 100,
                       margin: const EdgeInsets.symmetric(vertical: 16),
                       decoration: BoxDecoration(
-                        color: AppTheme.accentDark,
+                        color: context.theme.accentDark,
                         borderRadius: BorderRadius.circular(1),
                       ),
                     ),
@@ -128,16 +128,16 @@ class ExperienceSection extends StatelessWidget {
                   children: [
                     Text(
                       experience.position,
-                      style: AppTheme.headingSmall.copyWith(
-                        color: AppTheme.textPrimary,
+                      style: context.theme.headingSmall.copyWith(
+                        color: context.theme.textPrimary,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       experience.company,
-                      style: AppTheme.bodyLarge.copyWith(
-                        color: AppTheme.neonGreen,
+                      style: context.theme.bodyLarge.copyWith(
+                        color: context.theme.neonGreen,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -149,17 +149,17 @@ class ExperienceSection extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: AppTheme.neonGreen.withOpacity(0.1),
+                  color: context.theme.neonGreen.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                    color: AppTheme.neonGreen.withOpacity(0.3),
+                    color: context.theme.neonGreen.withOpacity(0.3),
                     width: 1,
                   ),
                 ),
                 child: Text(
                   '${experience.startDate} - ${experience.endDate ?? "Present"}',
-                  style: AppTheme.bodySmall.copyWith(
-                    color: AppTheme.neonGreen,
+                  style: context.theme.bodySmall.copyWith(
+                    color: context.theme.neonGreen,
                     fontWeight: FontWeight.w500,
                   ),
                 ),
@@ -172,8 +172,8 @@ class ExperienceSection extends StatelessWidget {
           // Responsibilities
           Text(
             'Key Responsibilities:',
-            style: AppTheme.bodyMedium.copyWith(
-              color: AppTheme.textPrimary,
+            style: context.theme.bodyMedium.copyWith(
+              color: context.theme.textPrimary,
               fontWeight: FontWeight.w600,
             ),
           ),
@@ -191,7 +191,7 @@ class ExperienceSection extends StatelessWidget {
                     height: 6,
                     margin: const EdgeInsets.only(top: 6),
                     decoration: const BoxDecoration(
-                      color: AppTheme.neonGreen,
+                      color: context.theme.neonGreen,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -199,8 +199,8 @@ class ExperienceSection extends StatelessWidget {
                   Expanded(
                     child: Text(
                       responsibility,
-                      style: AppTheme.bodyMedium.copyWith(
-                        color: AppTheme.textSecondary,
+                      style: context.theme.bodyMedium.copyWith(
+                        color: context.theme.textSecondary,
                         height: 1.5,
                       ),
                     ),
@@ -220,17 +220,17 @@ class ExperienceSection extends StatelessWidget {
               return Container(
                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
                 decoration: BoxDecoration(
-                  color: AppTheme.accentDark,
+                  color: context.theme.accentDark,
                   borderRadius: BorderRadius.circular(16),
                   border: Border.all(
-                    color: AppTheme.neonGreen.withOpacity(0.2),
+                    color: context.theme.neonGreen.withOpacity(0.2),
                     width: 1,
                   ),
                 ),
                 child: Text(
                   tech,
-                  style: AppTheme.bodySmall.copyWith(
-                    color: AppTheme.neonGreen,
+                  style: context.theme.bodySmall.copyWith(
+                    color: context.theme.neonGreen,
                     fontWeight: FontWeight.w500,
                   ),
                 ),

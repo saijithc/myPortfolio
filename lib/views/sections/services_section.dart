@@ -17,14 +17,14 @@ class ServicesSection extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(
         horizontal: isMobile ? 20 : 40,
-        vertical: 80,
+        vertical: isMobile ? 40 : 80,
       ),
       child: Column(
         children: [
           // Section Title
           textCustom(
             text: 'Services I Offer',
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
             fontSize: isMobile ? 24 : 32,
             fontWeight: FontWeight.bold,
             textAlign: TextAlign.center,
@@ -35,7 +35,7 @@ class ServicesSection extends StatelessWidget {
           // Section Subtitle
           textSemiBoldLarge(
             text: 'What I can do for your business',
-            color: AppTheme.neonGreen,
+            color: context.theme.neonGreen,
             textAlign: TextAlign.center,
           ),
           
@@ -86,7 +86,7 @@ class ServicesSection extends StatelessWidget {
     }
   }
 
-  Widget _buildServiceCard(service) {
+  Widget _buildServiceCard(BuildContext context, service) {
     return GlowCard(
       padding: const EdgeInsets.all(24),
       child: Column(
@@ -99,17 +99,17 @@ class ServicesSection extends StatelessWidget {
               width: 60,
               height: 60,
               decoration: BoxDecoration(
-                color: AppTheme.neonGreen.withOpacity(0.1),
+                color: context.theme.neonGreen.withOpacity(0.1),
                 borderRadius: BorderRadius.circular(12),
                 border: Border.all(
-                  color: AppTheme.neonGreen.withOpacity(0.3),
+                  color: context.theme.neonGreen.withOpacity(0.3),
                   width: 1,
                 ),
               ),
               child: Center(
                 child: textCustom(
                   text: service.icon,
-                  color: AppTheme.neonGreen,
+                  color: context.theme.neonGreen,
                   fontSize: 28,
                 ),
               ),
@@ -120,7 +120,7 @@ class ServicesSection extends StatelessWidget {
           // Service Title
           textBoldDefault(
             text: service.title,
-            color: AppTheme.textPrimary,
+            color: context.theme.textPrimary,
           ),
           
           const SizedBox(height: 12),
@@ -128,7 +128,7 @@ class ServicesSection extends StatelessWidget {
           // Service Description
           textRegularDefault(
             text: service.description,
-            color: AppTheme.textSecondary,
+            color: context.theme.textSecondary,
           ),
           
           const SizedBox(height: 20),
@@ -143,7 +143,7 @@ class ServicesSection extends StatelessWidget {
                     width: 6,
                     height: 6,
                     decoration: const BoxDecoration(
-                      color: AppTheme.neonGreen,
+                      color: context.theme.neonGreen,
                       shape: BoxShape.circle,
                     ),
                   ),
@@ -151,7 +151,7 @@ class ServicesSection extends StatelessWidget {
                   Expanded(
                     child: textRegularSmall(
                       text: feature,
-                      color: AppTheme.textTertiary,
+                      color: context.theme.textTertiary,
                     ),
                   ),
                 ],
@@ -167,14 +167,14 @@ class ServicesSection extends StatelessWidget {
           //   padding: const EdgeInsets.symmetric(vertical: 12),
           //   decoration: BoxDecoration(
           //     border: Border.all(
-          //       color: AppTheme.neonGreen.withOpacity(0.3),
+          //       color: context.theme.neonGreen.withOpacity(0.3),
           //       width: 1,
           //     ),
           //     borderRadius: BorderRadius.circular(8),
           //   ),
           //   child: textSemiBoldDefault(
           //     text: 'Learn More',
-          //     color: AppTheme.neonGreen,
+          //     color: context.theme.neonGreen,
           //     textAlign: TextAlign.center,
           //   ),
           // ),

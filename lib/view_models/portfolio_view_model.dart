@@ -23,6 +23,7 @@ class PortfolioViewModel extends ChangeNotifier {
   final GlobalKey _projectsKey = GlobalKey();
   final GlobalKey _caseStudiesKey = GlobalKey();
   final GlobalKey _whyHireKey = GlobalKey();
+  final GlobalKey _hobbiesKey = GlobalKey();
   final GlobalKey _pricingKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
@@ -50,6 +51,7 @@ class PortfolioViewModel extends ChangeNotifier {
   GlobalKey get projectsKey => _projectsKey;
   GlobalKey get caseStudiesKey => _caseStudiesKey;
   GlobalKey get whyHireKey => _whyHireKey;
+  GlobalKey get hobbiesKey => _hobbiesKey;
   GlobalKey get pricingKey => _pricingKey;
   GlobalKey get contactKey => _contactKey;
   

@@ -4,8 +4,8 @@ import 'package:responsive_framework/responsive_framework.dart';
 import 'constants/app_theme.dart';
 import 'constants/app_constants.dart';
 import 'view_models/portfolio_view_model.dart';
+import 'package:animated_theme_switcher/animated_theme_switcher.dart';
 import 'views/portfolio_home_page.dart';
-
 void main() {
   runApp(const MyPortfolioApp());
 }
@@ -19,10 +19,12 @@ class MyPortfolioApp extends StatelessWidget {
       providers: [
         ChangeNotifierProvider(create: (_) => PortfolioViewModel()),
       ],
-      child: MaterialApp(
-        title: AppConstants.appName,
-        theme: AppTheme.darkTheme,
-        debugShowCheckedModeBanner: false,
+      child: ThemeProvider(
+        initTheme: AppTheme.darkTheme,
+        builder: (context, myTheme) => MaterialApp(
+          title: AppConstants.appName,
+          theme: myTheme,
+          debugShowCheckedModeBanner: false,
         builder: (context, child) => ResponsiveBreakpoints.builder(
           child: child!,
           breakpoints: [
@@ -33,6 +35,7 @@ class MyPortfolioApp extends StatelessWidget {
           ],
         ),
         home: const PortfolioHomePage(),
+      ),
       ),
     );
   }
