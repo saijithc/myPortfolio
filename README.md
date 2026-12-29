@@ -1,105 +1,40 @@
-# Saijith C - Portfolio
+# Saijith C — Portfolio
 
-A fully responsive Flutter portfolio application showcasing my skills, experience, and projects as a Flutter Developer.
+Editorial portfolio for Saijith C, Flutter / Mobile Software Engineer.
 
-## 🚀 Features
+The previous Flutter Web app is preserved in `legacy-flutter/`. The live site is now a statically exported Next.js application so case studies have real URLs, HTML content, and Netlify-friendly hosting.
 
-- **Responsive Design**: Optimized for mobile, tablet, and web platforms
-- **Dark Neon Theme**: Modern UI with glowing green highlights
-- **MVVM Architecture**: Clean, maintainable code structure using Provider pattern
-- **Smooth Animations**: Typing effects, fade-ins, hover animations, and counters
-- **Interactive Sections**:
-  - Header with navigation and animated tagline
-  - About section with contact information and achievement counters
-  - Skills showcase with categorized glowing cards
-  - Services overview with hover effects
-  - Experience timeline with professional history
-  - Featured projects with GitHub links
-  - Why hire me section with animated statistics
-  - Pricing plans with glowing cards
-  - Contact form with validation
-  - Footer with social links
+## Local development
 
-## 🛠️ Technologies Used
-
-- **Flutter & Dart**: Cross-platform mobile development
-- **Provider**: State management
-- **Responsive Framework**: Adaptive UI for different screen sizes
-- **Google Fonts**: Typography
-- **URL Launcher**: External link handling
-- **Animations**: Custom animated widgets
-
-## 📱 Supported Platforms
-
-- iOS
-- Android
-- Web
-- macOS
-- Windows
-- Linux
-
-## 🎨 Design Features
-
-- Dark background with neon green accents
-- Glowing card effects with hover animations
-- Smooth scroll animations
-- Typing animation for taglines
-- Animated counters for achievements
-- Professional gradient backgrounds
-- Modern card-based layout
-
-## 🏗️ Architecture
-
-The project follows MVVM (Model-View-ViewModel) architecture:
-
-- **Models**: Data structures for portfolio content
-- **View Models**: Business logic and state management
-- **Views**: UI components and sections
-- **Widgets**: Reusable animated components
-
-## 📂 Project Structure
-
-```
-lib/
-├── constants/
-│   ├── app_constants.dart    # Portfolio data and constants
-│   └── app_theme.dart        # Theme configuration
-├── models/                   # Data models
-├── view_models/             # Business logic
-├── views/                   # UI screens and sections
-└── widgets/                 # Reusable components
-```
-
-## 🚀 Getting Started
-
-1. Clone the repository:
 ```bash
-git clone https://github.com/saijithc/myPortfolio.git
-cd myPortfolio
+npm install
+npm run dev
 ```
 
-2. Install dependencies:
+Open [http://localhost:3000](http://localhost:3000).
+
+## Production build
+
 ```bash
-flutter pub get
+npm run build
 ```
 
-3. Run the app:
-```bash
-flutter run
-```
+The static site is written to `out/`. Preview it with any static server, for example `npx serve out`.
 
-## 📄 License
+## Netlify
 
-This project is open source and available under the [MIT License](LICENSE).
+This repository already includes `netlify.toml`.
 
-## 📞 Contact
+- Build command: `npm run build`
+- Publish directory: `out`
+- Node version: 22
 
-- **Email**: saijith053@gmail.com
-- **Phone**: +91 8139812226
-- **Location**: Bangalore, India
-- **GitHub**: [github.com/saijithc](https://github.com/saijithc)
-- **LinkedIn**: [linkedin.com/in/saijith-c-855495226](https://linkedin.com/in/saijith-c-855495226)
+The existing domain `https://saijithc.netlify.app/` can stay attached to this Netlify site. After the first deploy of this rebuild, confirm that `/`, `/work/ask-me-anything/`, and `/resume/Saijith_C_Resume.pdf` resolve.
 
----
+Netlify currently needs a Node build rather than the previous Flutter web publish. If the site is still pointed at a Flutter build command, update it to the settings above.
 
-Built with ❤️ using Flutter
+## Content notes
+
+- Résumé, email, LinkedIn, GitHub, and project screenshots come from the previous portfolio.
+- Ask me anything case-study details come from the feature documentation, not from invented metrics.
+- Missing product screenshots are marked on the relevant pages.
